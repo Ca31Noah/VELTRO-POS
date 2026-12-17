@@ -1,0 +1,48 @@
+{
+  "name": "veltro-pos",
+  "version": "0.1.0",
+  "private": true,
+  "description": "VELTRO POS - Punto de venta, inventario y facturacion para Ecuador",
+  "workspaces": [
+    "shared",
+    "backend",
+    "frontend",
+    "desktop"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "npm run build -w @veltro/shared && concurrently -n api,web -c blue,green \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "desktop:dev": "npm run dev -w @veltro/desktop",
+    "desktop:dist": "npm run dist -w @veltro/desktop",
+    "build": "npm run build -w @veltro/shared && npm run build -w backend && npm run build -w @veltro/frontend",
+    "test": "npm run build -w @veltro/shared && npm run test -w backend && npm run test -w @veltro/frontend",
+    "db:generate": "prisma generate --schema database/prisma/schema.prisma",
+    "db:start": "powershell -ExecutionPolicy Bypass -File scripts/postgres.ps1 start",
+    "db:stop": "powershell -ExecutionPolicy Bypass -File scripts/postgres.ps1 stop",
+    "db:status": "powershell -ExecutionPolicy Bypass -File scripts/postgres.ps1 status",
+    "db:psql": "powershell -ExecutionPolicy Bypass -File scripts/postgres.ps1 psql",
+    "db:migrate": "prisma migrate deploy --schema database/prisma/schema.prisma",
+    "db:migrate:dev": "prisma migrate dev --schema database/prisma/schema.prisma",
+    "db:seed": "prisma db seed --schema database/prisma/schema.prisma",
+    "db:studio": "prisma studio --schema database/prisma/schema.prisma"
+  },
+  "prisma": {
+    "seed": "tsx database/prisma/seed.ts"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "prisma": "^6.5.0",
+    "tsx": "^4.19.2"
+  },
+  "allowScripts": {
+    "prisma@6.19.3": true,
+    "@prisma/engines@6.19.3": true,
+    "@prisma/client@6.19.3": true,
+    "esbuild@0.28.2": true,
+    "@scarf/scarf": false,
+    "esbuild@0.25.12": true,
+    "electron-winstaller@5.4.0": true
+  }
+}

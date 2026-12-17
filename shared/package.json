@@ -1,0 +1,18 @@
+{
+  "name": "@veltro/shared",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Contratos, enums y utilidades compartidas de VELTRO POS",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsc -p tsconfig.json --watch"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3"
+  }
+}

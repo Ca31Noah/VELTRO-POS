@@ -1,0 +1,69 @@
+# Dependencies
+node_modules/
+.pnp/
+
+# Builds
+dist/
+dist-electron/
+build/
+out/
+*.tsbuildinfo
+
+# Environment
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Testing
+coverage/
+.nyc_output/
+
+# Editors / OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# Prisma
+database/prisma/*.db
+database/prisma/*.db-journal
+
+# Certificados y datos locales (nunca versionar claves privadas)
+data/
+*.p12
+*.pfx
+
+# Electron
+release/
+
+# Agentes / artefactos locales
+.atl/
+odd/
+
+# Env variants
+.env.*
+!.env.example
+
+# Bases de datos locales
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Claves y certificados
+*.key
+*.pem
+
+# Caches y artefactos de tests
+.eslintcache
+.vite/
+.turbo/
+test-results/
+playwright-report/
